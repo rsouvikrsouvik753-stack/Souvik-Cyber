@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Souvik Cyber Phone</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at 20% 20%,#7c3aed55,transparent 30%),
+    radial-gradient(circle at 80% 80%,#06b6d455,transparent 30%),
+    #020509;
+  color:#fff;
+}
+
+/* PHONE */
+
+.phone{
+  width:360px;
+  height:720px;
+  max-width:95vw;
+  max-height:95vh;
+  position:relative;
+  overflow:hidden;
+  border:7px solid #17171d;
+  border-radius:40px;
+  background:#03070a;
+  box-shadow:0 0 50px #22c55e44;
+}
+
+/* NOTCH */
+
+.notch{
+  position:absolute;
+  z-index:50;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  height:25px;
+  background:#000;
+  border-radius:0 0 18px 18px;
+}
+
+/* STATUS */
+
+.status{
+  position:absolute;
+  z-index:40;
+  top:6px;
+  left:17px;
+  right:17px;
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:bold;
+}
+
+/* HOME */
+
+.home{
+  width:100%;
+  height:100%;
+  padding:55px 18px 80px;
+  background:
+    linear-gradient(#0005,#0008),
+    radial-gradient(circle at 50% 25%,#064e3b,#020509 65%);
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  color:#22c55e;
+  text-shadow:0 0 15px #22c55e;
+}
+
+.sub{
+  color:#7dd3fc;
+  margin-top:5px;
+  font-size:12px;
+}
+
+.dashboard{
+  margin-top:25px;
+  padding:18px;
+  border-radius:20px;
+  background:#ffffff08;
+  border:1px solid #22c55e33;
+}
+
+.dashboard h2{
+  color:#4ade80;
+}
+
+.online{
+  margin-top:8px;
+  color:#4ade80;
+}
+
+.apps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px 10px;
+  margin-top:30px;
+}
+
+.app{
+  text-align:center;
+  cursor:pointer;
+}
+
+.icon{
+  width:57px;
+  height:57px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:17px;
+  background:#ffffff0d;
+  border:1px solid #22c55e33;
+  font-size:27px;
+}
+
+.app span{
+  display:block;
+  margin-top:6px;
+  font-size:10px;
+  color:#bbb;
+}
+
+/* APP SCREEN */
+
+.appScreen{
+  position:absolute;
+  inset:0;
+  padding:48px 15px 70px;
+  overflow:auto;
+  background:
+    radial-gradient(circle at 80% 20%,#064e3b88,transparent 35%),
+    #020509;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.back{
+  border:1px solid #22c55e55;
+  background:#ffffff09;
+  color:white;
+  padding:9px 13px;
+  border-radius:10px;
+}
+
+.box{
+  background:#ffffff08;
+  border:1px solid #22c55e22;
+  border-radius:18px;
+  padding:17px;
+  margin-bottom:12px;
+}
+
+.stat{
+  display:flex;
+  justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid #ffffff0d;
+}
+
+.green{
+  color:#4ade80;
+}
+
+.blue{
+  color:#38bdf8;
+}
+
+.btn{
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:12px;
+  margin-top:10px;
+  color:#fff;
+  font-weight:bold;
+  background:linear-gradient(90deg,#15803d,#0891b2);
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border:1px solid #22c55e33;
+  border-radius:11px;
+  outline:none;
+  background:#020609;
+  color:white;
+}
+
+.result{
+  margin-top:15px;
+  padding:12px;
+  border-radius:12px;
+  background:#0008;
+  color:#4ade80;
+  min-height:45px;
+}
+
+/* TERMINAL */
+
+.terminal{
+  height:340px;
+  overflow:auto;
+  background:#000;
+  color:#4ade80;
+  padding:15px;
+  border-radius:15px;
+  font-family:monospace;
+  font-size:12px;
+  line-height:1.7;
+  border:1px solid #22c55e44;
+}
+
+.command{
+  display:flex;
+  margin-top:10px;
+}
+
+.command input{
+  font-family:monospace;
+}
+
+/* BOTTOM */
+
+.bottom{
+  position:absolute;
+  z-index:30;
+  bottom:0;
+  left:0;
+  right:0;
+  height:60px;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  background:#020509ee;
+  border-top:1px solid #22c55e22;
+}
+
+.bottom button{
+  border:0;
+  background:none;
+  color:#aaa;
+  font-size:21px;
+}
+
+.bottom button:hover{
+  color:#4ade80;
+}
+
+/* SPEED */
+
+.speedCircle{
+  width:145px;
+  height:145px;
+  margin:20px auto;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  border:3px solid #22c55e;
+  box-shadow:0 0 25px #22c55e44;
+}
+
+.speedCircle b{
+  font-size:27px;
+  color:#4ade80;
+}
+
+textarea{
+  width:100%;
+  height:180px;
+  background:#020609;
+  color:#4ade80;
+  border:1px solid #22c55e33;
+  border-radius:12px;
+  padding:12px;
+  outline:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="notch"></div>
+
+<div class="status">
+  <span id="time">00:00</span>
+  <span>📶 🔋</span>
+</div>
+
+
+<!-- HOME -->
+
+<div id="home" class="home">
+
+  <div class="logo">
+    ⚡ SOUVIK CYBER
+  </div>
+
+  <div class="sub">
+    Virtual Cyber Phone • Anime Edition
+  </div>
+
+  <div class="dashboard">
+
+    <h2>🛡️ Cyber Dashboard</h2>
+
+    <div class="online" id="online">
+      ● Checking connection...
+    </div>
+
+    <div class="stat">
+      <span>Network</span>
+      <b id="network">Checking</b>
+    </div>
+
+  </div>
+
+
+  <div class="apps">
+
+    <div class="app" onclick="openApp('cyber')">
+      <div class="icon">🛡️</div>
+      <span>Cyber Lab</span>
+    </div>
+
+    <div class="app" onclick="openApp('speed')">
+      <div class="icon">⚡</div>
+      <span>Speed Test</span>
+    </div>
+
+    <div class="app" onclick="openApp('terminal')">
+      <div class="icon">💻</div>
+      <span>Terminal</span>
+    </div>
+
+    <div class="app" onclick="openApp('password')">
+      <div class="icon">🔐</div>
+      <span>Password</span>
+    </div>
+
+    <div class="app" onclick="openApp('notes')">
+      <div class="icon">📝</div>
+      <span>Notes</span>
+    </div>
+
+    <div class="app" onclick="openApp('info')">
+      <div class="icon">📱</div>
+      <span>Device Info</span>
+    </div>
+
+    <div class="app" onclick="openApp('games')">
+      <div class="icon">🎮</div>
+      <span>Games</span>
+    </div>
+
+    <div class="app" onclick="openApp('about')">
+      <div class="icon">⚡</div>
+      <span>About</span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- APP SCREEN -->
+
+<div id="appScreen" class="appScreen hidden">
+  <div id="content"></div>
+</div>
+
+
+<!-- BOTTOM -->
+
+<div class="bottom">
+
+  <button onclick="home()">⌂</button>
+
+  <button onclick="openApp('cyber')">🛡️</button>
+
+  <button onclick="openApp('speed')">⚡</button>
+
+  <button onclick="openApp('terminal')">💻</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* TIME */
+
+function updateTime(){
+
+  const d=new Date();
+
+  document.getElementById("time").innerText=
+    d.toLocaleTimeString([],{
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+
+}
+
+setInterval(updateTime,1000);
+updateTime();
+
+
+/* CONNECTION */
+
+function connectionInfo(){
+
+  document.getElementById("online").innerText=
+    navigator.onLine
+    ?"● ONLINE 🟢"
+    :"● OFFLINE 🔴";
+
+  const c=navigator.connection ||
+          navigator.mozConnection ||
+          navigator.webkitConnection;
+
+  if(c){
+
+    document.getElementById("network").innerText=
+      c.effectiveType || "Available";
+
+  }else{
+
+    document.getElementById("network").innerText=
+      "Browser API unavailable";
+
+  }
+}
+
+connectionInfo();
+
+window.addEventListener(
+  "online",
+  connectionInfo
+);
+
+window.addEventListener(
+  "offline",
+  connectionInfo
+);
+
+
+/* HOME */
+
+function home(){
+
+  document
+    .getElementById("appScreen")
+    .classList.add("hidden");
+
+  document
+    .getElementById("home")
+    .classList.remove("hidden");
+
+}
+
+
+/* HEADER */
+
+function header(title){
+
+  return `
+  <div class="header">
+
+    <button
+      class="back"
+      onclick="home()">
+      ←
+    </button>
+
+    <h2>${title}</h2>
+
+  </div>
+  `;
+
+}
+
+
+/* OPEN APP */
+
+function openApp(name){
+
+  document
+    .getElementById("home")
+    .classList.add("hidden");
+
+  document
+    .getElementById("appScreen")
+    .classList.remove("hidden");
+
+  const box=
+    document.getElementById("content");
+
+  if(name==="cyber")
+    cyber(box);
+
+  if(name==="speed")
+    speed(box);
+
+  if(name==="terminal")
+    terminal(box);
+
+  if(name==="password")
+    password(box);
+
+  if(name==="notes")
+    notes(box);
+
+  if(name==="info")
+    deviceInfo(box);
+
+  if(name==="games")
+    games(box);
+
+  if(name==="about")
+    about(box);
+}
+
+
+/* CYBER LAB */
+
+function cyber(box){
+
+  const c=navigator.connection ||
+          navigator.mozConnection ||
+          navigator.webkitConnection;
+
+  box.innerHTML=`
+
+  ${header("🛡️ Cyber Lab")}
+
+  <div class="box">
+
+    <h3>⚡ Personal Security Dashboard</h3>
+
+    <div class="stat">
+      <span>Internet</span>
+      <b class="green">
+        ${navigator.onLine?"ONLINE":"OFFLINE"}
+      </b>
+    </div>
+
+    <div class="stat">
+      <span>Connection</span>
+      <b>
+        ${c?.effectiveType||"Unavailable"}
+      </b>
+    </div>
+
+    <div class="stat">
+      <span>Estimated Downlink</span>
+      <b>
+        ${c?.downlink?c.downlink+" Mbps":"Unavailable"}
+      </b>
+    </div>
+
+    <div class="stat">
+      <span>HTTPS</span>
+      <b class="green">
+        ${location.protocol==="https:"?"SECURE":"HTTP"}
+      </b>
+    </div>
+
+  </div>
+
+  <div class="box">
+
+    <h3>📡 Network Test</h3>
+
+    <button class="btn"
+      onclick="openApp('speed')">
+      RUN SPEED TEST
+    </button>
+
+  </div>
+
+  <div class="box">
+
+    <h3>🔐 Password Security</h3>
+
+    <button class="btn"
+      onclick="openApp('password')">
+      CHECK PASSWORD
+    </button>
+
+  </div>
+
+  <div class="box">
+
+    <h3>⚠️ Important</h3>
+
+    <p style="color:#aaa;font-size:12px;line-height:1.6">
+      Browser apps cannot directly control the Android
+      firewall or perform system-level Wi-Fi scanning.
+      This dashboard only uses information available
+      to the webpage.
+    </p>
+
+  </div>
+  `;
+}
+
+
+/* SPEED TEST */
+
+function speed(box){
+
+  box.innerHTML=`
+
+  ${header("⚡ Network Speed")}
+
+  <div class="box">
+
+    <div class="speedCircle">
+
+      <b id="speedValue">--</b>
+
+      <small>Mbps</small>
+
+    </div>
+
+    <p
+      id="speedStatus"
+      style="text-align:center;color:#aaa">
+      Ready
+    </p>
+
+    <button
+      class="btn"
+      onclick="speedTest()">
+      START TEST 🚀
+    </button>
+
+  </div>
+
+  <div class="box">
+
+    <div class="stat">
+      <span>Online</span>
+      <b id="speedOnline">
+        ${navigator.onLine?"YES":"NO"}
+      </b>
+    </div>
+
+    <div class="stat">
+      <span>Connection</span>
+      <b id="speedConnection">
+        Checking
+      </b>
+    </div>
+
+  </div>
+  `;
+
+  const c=navigator.connection ||
+          navigator.mozConnection ||
+          navigator.webkitConnection;
+
+  document.getElementById(
+    "speedConnection"
+  ).innerText=
+    c?.effectiveType||"Unavailable";
+}
+
+
+async function speedTest(){
+
+  const value=
+    document.getElementById("speedValue");
+
+  const status=
+    document.getElementById("speedStatus");
+
+  value.innerText="...";
+
+  status.innerText=
+    "Testing your internet connection...";
+
+  const start=performance.now();
+
+  try{
+
+    const response=await fetch(
+      "https://speed.cloudflare.com/__down?bytes=1000000&t="+Date.now(),
+      {
+        cache:"no-store"
+      }
+    );
+
+    const data=
+      await response.arrayBuffer();
+
+    const seconds=
+      (performance.now()-start)/1000;
+
+    const mbps=
+      ((data.byteLength*8)/
+      seconds/
+      1000000).toFixed(2);
+
+    value.innerText=mbps;
+
+    status.innerText=
+      "✅ Test complete";
+
+  }catch(error){
+
+    value.innerText="ERR";
+
+    status.innerText=
+      "⚠️ Speed test could not run.";
+
+  }
+
+}
+
+
+/* TERMINAL */
+
+function terminal(box){
+
+  box.innerHTML=`
+
+  ${header("💻 Cyber Terminal")}
+
+  <div class="terminal" id="terminal">
+
+    <div>
+      SouvikOS Cyber Terminal v1.0
+    </div>
+
+    <div>
+      Type "help" for commands.
+    </div>
+
+    <br>
+
+  </div>
+
+  <div class="command">
+
+    <input
+      id="command"
+      placeholder="type help..."
+      onkeydown="terminalCommand(event)">
+
+  </div>
+  `;
+
+}
+
+function terminalCommand(e){
+
+  if(e.key!=="Enter")return;
+
+  const input=
+    document.getElementById("command");
+
+  const terminal=
+    document.getElementById("terminal");
+
+  const cmd=input.value.trim().toLowerCase();
+
+  terminal.innerHTML+=
+    `<div>root@souvik:~$ ${cmd}</div>`;
+
+  if(cmd==="help"){
+
+    terminal.innerHTML+=`
+      <div>help — show commands</div>
+      <div>status — connection status</div>
+      <div>time — current time</div>
+      <div>clear — clear terminal</div>
+    `;
+
+  }else if(cmd==="status"){
+
+    terminal.innerHTML+=
+      `<div>
+      Internet:
+      ${navigator.onLine?"ONLINE":"OFFLINE"}
+      </div>`;
+
+  }else if(cmd==="time"){
+
+    terminal.innerHTML+=
+      `<div>${new Date().toString()}</div>`;
+
+  }else if(cmd==="clear"){
+
+    terminal.innerHTML="";
+
+  }else if(cmd){
+
+    terminal.innerHTML+=
+      `<div>Command not found.</div>`;
+
+  }
+
+  input.value="";
+
+  terminal.scrollTop=
+    terminal.scrollHeight;
+}
+
+
+/* PASSWORD */
+
+function password(box){
+
+  box.innerHTML=`
+
+  ${header("🔐 Password Checker")}
+
+  <div class="box">
+
+    <p style="color:#aaa;margin-bottom:12px">
+      Your password is checked locally.
+      It is not sent anywhere.
+    </p>
+
+    <input
+      id="pass"
+      type="password"
+      placeholder="Enter password">
+
+    <button
+      class="btn"
+      onclick="checkPassword()">
+      CHECK SECURITY
+    </button>
+
+    <div
+      id="passResult"
+      class="result">
+      Waiting...
+    </div>
+
+  </div>
+  `;
+}
+
+
+function checkPassword(){
+
+  const p=
+    document.getElementById("pass").value;
+
+  const result=
+    document.getElementById("passResult");
+
+  let score=0;
+
+  if(p.length>=8)score++;
+  if(p.length>=12)score++;
+  if(/[A-Z]/.test(p))score++;
+  if(/[a-z]/.test(p))score++;
+  if(/[0-9]/.test(p))score++;
+  if(/[^A-Za-z0-9]/.test(p))score++;
+
+  if(score<=2){
+
+    result.innerText=
+      "🔴 WEAK — use a longer password.";
+
+  }else if(score<=4){
+
+    result.innerText=
+      "🟡 MEDIUM — add more variety.";
+
+  }else{
+
+    result.innerText=
+      "🟢 STRONG — good password pattern.";
+
+  }
+
+}
+
+
+/* NOTES */
+
+function notes(box){
+
+  const old=
+    localStorage.getItem("souvik_note")||"";
+
+  box.innerHTML=`
+
+  ${header("📝 Notes")}
+
+  <div class="box">
+
+    <textarea id="note"
+      placeholder="Write something...">${old}</textarea>
+
+    <button
+      class="btn"
+      onclick="saveNote()">
+      💾 SAVE
+    </button>
+
+  </div>
+  `;
+}
+
+function saveNote(){
+
+  const text=
+    document.getElementById("note").value;
+
+  localStorage.setItem(
+    "souvik_note",
+    text
+  );
+
+  alert("✅ Note saved!");
+
+}
+
+
+/* DEVICE INFO */
+
+function deviceInfo(box){
+
+  box.innerHTML=`
+
+  ${header("📱 Device Info")}
+
+  <div class="box">
+
+    <div class="stat">
+      <span>Platform</span>
+      <b>${navigator.platform}</b>
+    </div>
+
+    <div class="stat">
+      <span>Language</span>
+      <b>${navigator.language}</b>
+    </div>
+
+    <div class="stat">
+      <span>Online</span>
+      <b>${navigator.onLine?"YES":"NO"}</b>
+    </div>
+
+    <div class="stat">
+      <span>Screen</span>
+      <b>
+        ${screen.width} × ${screen.height}
+      </b>
+    </div>
+
+    <div class="stat">
+      <span>Browser</span>
+      <b>${getBrowser()}</b>
+    </div>
+
+  </div>
+  `;
+}
+
+
+function getBrowser(){
+
+  const ua=navigator.userAgent;
+
+  if(ua.includes("Chrome"))
+    return "Chrome";
+
+  if(ua.includes("Firefox"))
+    return "Firefox";
+
+  if(ua.includes("Safari"))
+    return "Safari";
+
+  return "Browser";
+
+}
+
+
+/* GAMES */
+
+function games(box){
+
+  box.innerHTML=`
+
+  ${header("🎮 Game Hub")}
+
+  <div class="box">
+
+    <h2>🎌 Souvik Anime Games</h2>
+
+    <p style="color:#aaa;margin:10px 0">
+      Connect your main Souvik Tech Hub
+      games here.
+    </p>
+
+    <button
+      class="btn"
+      onclick="alert(
+      '🎮 Game Hub ready!'
+      )">
+      OPEN GAMES
+    </button>
+
+  </div>
+  `;
+}
+
+
+/* ABOUT */
+
+function about(box){
+
+  box.innerHTML=`
+
+  ${header("⚡ About")}
+
+  <div class="box">
+
+    <h2 class="green">
+      SOUVIK CYBER PHONE
+    </h2>
+
+    <p style="color:#aaa;margin-top:10px;line-height:1.7">
+      Anime themed personal cyber dashboard.
+      Built as a browser-based simulator.
+    </p>
+
+  </div>
+
+  <div class="box">
+
+    <div class="stat">
+      <span>Version</span>
+      <b>1.0</b>
+    </div>
+
+    <div class="stat">
+      <span>Theme</span>
+      <b>Cyber Anime</b>
+    </div>
+
+  </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
